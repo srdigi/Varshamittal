@@ -23,95 +23,139 @@ s.parentNode.insertBefore(t,s)
 fbq('init','YOUR_PIXEL_ID');
 fbq('track','PageView');
 </script>
-<!-- END META PIXEL -->
 
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: Arial, Helvetica, sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
 }
 
+/* GOLDEN BACKGROUND */
 body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background: linear-gradient(135deg,#ff5fa2,#ff87c2);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#d4af37,#ffcc66,#b8962e);
 }
 
 .container{
-    width:92%;
-    max-width:420px;
-    background:#18181c;
-    color:#fff;
-    border-radius:20px;
-    padding:22px;
-    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+width:92%;
+max-width:420px;
+background:#141414;
+color:#fff;
+border-radius:20px;
+padding:22px;
+box-shadow:0 18px 45px rgba(0,0,0,0.45);
 }
 
 .header{
-    text-align:center;
-    margin-bottom:18px;
+text-align:center;
+margin-bottom:18px;
 }
 
 .header h1{
-    color:#ff87c2;
-    font-size:24px;
-    margin-bottom:6px;
+color:#ffcc66;
+font-size:24px;
+margin-bottom:6px;
 }
 
 .header p{
-    font-size:14px;
-    color:#ccc;
-}
-
-.features{
-    margin:18px 0;
+font-size:14px;
+color:#ccc;
 }
 
 .features p{
-    font-size:14px;
-    margin-bottom:10px;
-    line-height:1.5;
+font-size:14px;
+margin-bottom:10px;
+line-height:1.5;
 }
 
 .features span{
-    color:#ff87c2;
-    font-weight:bold;
+color:#ffcc66;
+font-weight:bold;
 }
 
+/* BUTTON WRAPPER */
+.btn-wrap{
+position:relative;
+margin-top:20px;
+}
+
+/* CRICKET BALL */
+.ball{
+position:absolute;
+top:-18px;
+left:10%;
+width:26px;
+height:26px;
+border-radius:50%;
+background:#c60000;
+box-shadow:inset -3px -3px 0 rgba(0,0,0,0.3);
+animation:ballMove 2s linear infinite;
+}
+
+.ball:before,
+.ball:after{
+content:"";
+position:absolute;
+top:50%;
+width:100%;
+height:2px;
+background:#fff;
+}
+
+.ball:before{ transform:rotate(15deg) translateY(-50%); }
+.ball:after{ transform:rotate(-15deg) translateY(-50%); }
+
+/* BALL ANIMATION */
+@keyframes ballMove{
+0%{ left:5%; }
+50%{ left:70%; }
+100%{ left:5%; }
+}
+
+/* ANIMATED BUTTON */
 .join-btn{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:30px;
-    font-size:16px;
-    font-weight:bold;
-    background: linear-gradient(135deg,#ff5fa2,#ff87c2);
-    color:#000;
-    cursor:pointer;
+width:100%;
+padding:16px;
+border:none;
+border-radius:35px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+color:#000;
+background:linear-gradient(270deg,#ffcc66,#ffd700,#ffb700);
+background-size:400% 400%;
+animation:btnGlow 3s ease infinite;
+}
+
+@keyframes btnGlow{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
 }
 
 .join-btn:active{
-    transform:scale(0.97);
+transform:scale(0.97);
 }
 
 .status{
-    text-align:center;
-    margin-top:12px;
-    font-size:13px;
-    color:#9affc7;
-    display:none;
+text-align:center;
+margin-top:12px;
+font-size:13px;
+color:#7CFF9B;
+display:none;
 }
 
 .footer{
-    text-align:center;
-    margin-top:16px;
-    font-size:11px;
-    color:#aaa;
-    line-height:1.4;
+text-align:center;
+margin-top:16px;
+font-size:11px;
+color:#aaa;
+line-height:1.4;
 }
 </style>
 </head>
@@ -119,51 +163,48 @@ body{
 <body>
 
 <div class="container">
-    <div class="header">
-        <h1>VaRsha MiTTal™️ 🏏</h1>
-        <p>Cricket Analysis • Match Insights • Stats Based</p>
-    </div>
+  <div class="header">
+    <h1>VaRsha MiTTal™️ 🏏</h1>
+    <p>Cricket Analysis • Match Insights • Stats Based</p>
+  </div>
 
-    <div class="features">
-        <p>📊 <span>Match Analysis</span> – pitch, team & conditions</p>
-        <p>🔥 <span>Toss & Session Insights</span> – pre & live</p>
-        <p>⚡ <span>Live Match Updates</span></p>
-        <p>🧠 <span>Expert Reading</span> – data + experience</p>
-        <p>⚠️ Informational & entertainment purpose only</p>
-    </div>
+  <div class="features">
+    <p>📊 <span>Match Analysis</span> – pitch & team reading</p>
+    <p>🔥 <span>Toss & Session Insights</span></p>
+    <p>⚡ <span>Live Match Updates</span></p>
+    <p>🧠 <span>Expert Analysis</span></p>
+    <p>⚠️ Informational & entertainment only</p>
+  </div>
 
-    <button class="join-btn" onclick="joinNow()">
-        🚀 Join VaRsha MiTTal™️
-    </button>
+  <div class="btn-wrap">
+    <div class="ball"></div>
+    <button class="join-btn" onclick="joinNow()">🚀 Join VaRsha MiTTal™️</button>
+  </div>
 
-    <div class="status" id="statusText">
-        ✅ Joining… Opening Telegram
-    </div>
+  <div class="status" id="statusText">
+    ✅ Joining… Opening Telegram
+  </div>
 
-    <div class="footer">
-        No guarantee • No fixed • No betting<br>
-        Telegram opens directly after real intent
-    </div>
+  <div class="footer">
+    No guarantee • No fixed • No betting<br>
+    Real intent tracking enabled
+  </div>
 </div>
 
 <script>
-let joinIntent = false;
+let joinIntent=false;
 
 function joinNow(){
-    joinIntent = true;
-    document.getElementById("statusText").style.display = "block";
-
-    setTimeout(function(){
-        window.location.href = "https://t.me/+zdAVLQ272MhiMWJl";
-    }, 600);
+joinIntent=true;
+document.getElementById("statusText").style.display="block";
+setTimeout(()=>{window.location.href="https://t.me/+zdAVLQ272MhiMWJl";},600);
 }
 
-/* REAL INTENT TRACKING */
-document.addEventListener("visibilitychange", function () {
-    if (document.hidden && joinIntent) {
-        fbq('trackCustom','TelegramJoinIntent');
-        joinIntent = false;
-    }
+document.addEventListener("visibilitychange",function(){
+if(document.hidden && joinIntent){
+fbq('trackCustom','TelegramJoinIntent');
+joinIntent=false;
+}
 });
 </script>
 
