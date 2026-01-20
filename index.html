@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaRsha MiTTal™️ – Cricket Analysis</title>
+
+<!-- META PIXEL -->
+<script>
+!function(f,b,e,v,n,t,s){
+if(f.fbq)return;
+n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)n=f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];
+t=b.createElement(e);t.async=!0;
+t.src=v;
+s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)
+}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init','YOUR_PIXEL_ID');
+fbq('track','PageView');
+</script>
+<!-- END META PIXEL -->
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff5fa2,#ff87c2);
+}
+
+.container{
+    width:92%;
+    max-width:420px;
+    background:#18181c;
+    color:#fff;
+    border-radius:20px;
+    padding:22px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.header h1{
+    color:#ff87c2;
+    font-size:24px;
+    margin-bottom:6px;
+}
+
+.header p{
+    font-size:14px;
+    color:#ccc;
+}
+
+.features{
+    margin:18px 0;
+}
+
+.features p{
+    font-size:14px;
+    margin-bottom:10px;
+    line-height:1.5;
+}
+
+.features span{
+    color:#ff87c2;
+    font-weight:bold;
+}
+
+.join-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    background: linear-gradient(135deg,#ff5fa2,#ff87c2);
+    color:#000;
+    cursor:pointer;
+}
+
+.join-btn:active{
+    transform:scale(0.97);
+}
+
+.status{
+    text-align:center;
+    margin-top:12px;
+    font-size:13px;
+    color:#9affc7;
+    display:none;
+}
+
+.footer{
+    text-align:center;
+    margin-top:16px;
+    font-size:11px;
+    color:#aaa;
+    line-height:1.4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>VaRsha MiTTal™️ 🏏</h1>
+        <p>Cricket Analysis • Match Insights • Stats Based</p>
+    </div>
+
+    <div class="features">
+        <p>📊 <span>Match Analysis</span> – pitch, team & conditions</p>
+        <p>🔥 <span>Toss & Session Insights</span> – pre & live</p>
+        <p>⚡ <span>Live Match Updates</span></p>
+        <p>🧠 <span>Expert Reading</span> – data + experience</p>
+        <p>⚠️ Informational & entertainment purpose only</p>
+    </div>
+
+    <button class="join-btn" onclick="joinNow()">
+        🚀 Join VaRsha MiTTal™️
+    </button>
+
+    <div class="status" id="statusText">
+        ✅ Joining… Opening Telegram
+    </div>
+
+    <div class="footer">
+        No guarantee • No fixed • No betting<br>
+        Telegram opens directly after real intent
+    </div>
+</div>
+
+<script>
+let joinIntent = false;
+
+function joinNow(){
+    joinIntent = true;
+    document.getElementById("statusText").style.display = "block";
+
+    setTimeout(function(){
+        window.location.href = "https://t.me/+zdAVLQ272MhiMWJl";
+    }, 600);
+}
+
+/* REAL INTENT TRACKING */
+document.addEventListener("visibilitychange", function () {
+    if (document.hidden && joinIntent) {
+        fbq('trackCustom','TelegramJoinIntent');
+        joinIntent = false;
+    }
+});
+</script>
+
+</body>
+</html>
